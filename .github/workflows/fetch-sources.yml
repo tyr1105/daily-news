@@ -1,10 +1,15 @@
 name: Fetch news sources
 
-# 采集层：每天新加坡时间 05:35 抓取热榜和 RSS，结果放在 sources 分支（每次覆盖，不保留历史）。
+# 采集层：抓取热榜和 RSS，结果放在 sources 分支（每次覆盖，不保留历史）。
 # 06:37 开工的每日编辑会先读这份候选清单。
+# GitHub 的定时任务经常推迟 3–6 小时才执行，所以一晚排了四次，
+# 保证至少有一次在编辑开工前跑完；之后再跑只会用更新的数据覆盖。
 on:
   schedule:
-    - cron: '35 21 * * *'  # 21:35 UTC = 05:35 Asia/Singapore
+    - cron: '35 16 * * *'  # 00:35 Asia/Singapore
+    - cron: '35 18 * * *'  # 02:35
+    - cron: '35 20 * * *'  # 04:35
+    - cron: '35 21 * * *'  # 05:35
   workflow_dispatch:
   push:
     branches: [main]
